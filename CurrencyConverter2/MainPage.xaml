@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CurrencyConverter2.MainPage"
+             Title=" ">
+    <ScrollView>
+        <VerticalStackLayout Padding="10" Spacing="10">
+            <!-- Заголовок -->
+            <Label Text="Конвертер валют" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" />
+
+            <!-- Выбор даты -->
+            <!--<Label Text="Курс на" Margin="0,5" />-->
+            <Label Text="{Binding StatusMessage}" />
+            
+            <DatePicker x:Name="currencyDatePicker"
+                        Date="{Binding SelectedDate}"
+                        Format="yyyy-MM-dd"
+                        MaximumDate="{Binding MaxDate}"
+                        MinimumDate="{Binding MinDate}"
+                        HorizontalOptions="Start" BackgroundColor="Black"
+                       />
+
+            <!-- Основной блок: слева - валюты и кнопки, справа - курс и результат -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" ColumnSpacing="20">
+                <!-- Левая часть: выбор валют и кнопки -->
+                <StackLayout Grid.Column="0" Spacing="10" >
+                    <!-- Валюта "из" -->
+                    <Label Text="Из валюты:" FontSize="14" />
+                    <Picker ItemsSource="{Binding Currencies}"
+                            ItemDisplayBinding="{Binding DisplayName}"
+                            SelectedItem="{Binding SelectedFromCurrency}"
+                            BackgroundColor="Black"/>
+
+                    <!-- Валюта "в" -->
+                    <Label Text="В валюту:" FontSize="14" />
+                    <Picker ItemsSource="{Binding Currencies}"
+                            ItemDisplayBinding="{Binding DisplayName}"
+                            SelectedItem="{Binding SelectedToCurrency}"
+                            BackgroundColor="Black"/>
+
+                    <!-- Кнопки -->
+                    <StackLayout Orientation="Horizontal" Spacing="10">
+                        <Button Text="Поменять" Command="{Binding SwapCurrenciesCommand}" BorderWidth="2" BackgroundColor="Black" TextColor="White" />
+                        <Button Text="Обновить" Command="{Binding DataUpdate}" BorderWidth="2"  BackgroundColor="Black" TextColor="White" />
+                        
+                    </StackLayout>
+                </StackLayout>
+
+                <!-- Правая часть: курс и результат -->
+                <StackLayout Grid.Column="1" Spacing="10" VerticalOptions="StartAndExpand">
+                    <!-- Курс с текущим значением -->
+                    <Frame BorderColor="Purple" CornerRadius="8" Padding="10">
+                        <VerticalStackLayout>
+                            <Label Text="Введите сумму" FontSize="14" TextColor="#666"/>
+                            <Entry Text="{Binding Sum}" Keyboard="Numeric" FontSize="18" MaxLength="15" Placeholder="Введите сумму" />
+                            <Label Text="{Binding SelectedFromCurrency.CharCode} / {Binding SelectedToCurrency.CharCode}" Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center" FontSize="14" TextColor="#666" />
+
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Блок: ввод суммы и вывод результата -->
+                    <Frame BorderColor="Purple" CornerRadius="8" Padding="10" >
+                        <VerticalStackLayout>
+                            
+                            <!-- Итоговая сумма (вывод) -->
+                            <Label Text="Итог" FontSize="14" TextColor="#666" Margin="0,5,0,0"/>
+                            <Label Text="{Binding ConvertedAmount, StringFormat='{0:F6}'}" FontSize="18" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
+
+                            <!-- Валюта вывода -->
+                            <Label Text="{Binding SelectedToCurrency.CharCode}" FontSize="16" TextColor="#666" HorizontalOptions="End" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </StackLayout>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,1 @@
+C:\Users\USR\source\repos\CurrencyConverter2\CurrencyConverter2\CurrencyConverter2.csproj;x64
